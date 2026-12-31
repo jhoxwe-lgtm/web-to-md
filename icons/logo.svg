@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Web to MD Logo">
+  <defs>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="frameGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="128" height="128" rx="22" fill="#12080A"/>
+
+  <!-- Subtle outer ambient glow frame -->
+  <rect x="16" y="16" width="96" height="96" fill="none" stroke="#FF2A54" stroke-width="2.5" stroke-opacity="0.55" filter="url(#frameGlow)"/>
+
+  <!-- Inner sharp neon frame -->
+  <rect x="16" y="16" width="96" height="96" fill="#12080A" stroke="#FF2A54" stroke-width="2" stroke-opacity="0.8"/>
+
+  <!-- M↓ outline symbol -->
+  <g fill="none" stroke="#FF2A54" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" filter="url(#neonGlow)">
+    <!-- Hollow stylized M matching reference -->
+    <polygon points="27,44 37,44 47.5,60 58,44 68,44 68,84 58,84 58,61 47.5,76 37,61 37,84 27,84"/>
+    <!-- Hollow downward arrow ↓ matching reference -->
+    <polygon points="84,44 94,44 94,65 103,65 89,84 75,65 84,65"/>
+  </g>
+
+  <!-- Crisp inner hot core highlight -->
+  <g fill="none" stroke="#FF8890" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="0.9">
+    <polygon points="27,44 37,44 47.5,60 58,44 68,44 68,84 58,84 58,61 47.5,76 37,61 37,84 27,84"/>
+    <polygon points="84,44 94,44 94,65 103,65 89,84 75,65 84,65"/>
+  </g>
+</svg>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página de prueba "Web to MD" | Fase 2</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 820px;
+      margin: 24px auto;
+      padding: 0 16px;
+      line-height: 1.5;
+    }
+    .oculto-display { display: none; }
+    .oculto-visibility { visibility: hidden; }
+    .scroll-box {
+      max-height: 120px;
+      overflow: auto;
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      background: #f8fafc;
+    }
+    table { border-collapse: collapse; margin: 12px 0; }
+    th, td { border: 1px solid #94a3b8; padding: 6px 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Título Principal de Prueba</h1>
+    <p>Párrafo con <strong>negrita</strong>, <em>cursiva</em>, <del>tachado</del> y código inline <code>const x = `ok`</code>.</p>
+    <p>Enlace relativo: <a href="../manifest.json">Ver [manifest]</a></p>
+    <p>Imagen con alt: <img src="logo.png" alt="Logo [demo] de prueba"></p>
+    <p>Imagen sin alt: <img src="banner.png"></p>
+  </header>
+
+  <section>
+    <h2>Bloque de código con lenguaje e indentación</h2>
+    <pre><code class="language-javascript">function saludar(nombre) {
+  if (!nombre) {
+    return "hola";
+  }
+  return `Hola ${nombre}`;
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>Listas anidadas y cita</h2>
+    <ul>
+      <li>Elemento uno</li>
+      <li>Elemento dos
+        <ol>
+          <li>Sub-item A</li>
+          <li>Sub-item B</li>
+        </ol>
+      </li>
+    </ul>
+    <blockquote>
+      <p>Cita de ejemplo línea uno.</p>
+      <p>Cita de ejemplo línea dos.</p>
+    </blockquote>
+  </section>
+
+  <section>
+    <h2>Tabla con colspan, rowspan y pipe</h2>
+    <table>
+      <thead>
+        <tr>
+          <th colspan="2">Encabezado doble</th>
+          <th>Notas | extra</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2">Grupo A</td>
+          <td>Fila 1</td>
+          <td>Valor A | B</td>
+        </tr>
+        <tr>
+          <td>Fila 2</td>
+          <td>Valor C</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Elementos ocultos y SVG/Canvas</h2>
+    <p class="oculto-display">ESTO NO DEBE EXPORTARSE (display: none)</p>
+    <p class="oculto-visibility">ESTO NO DEBE EXPORTARSE (visibility: hidden)</p>
+    <p hidden>ESTO NO DEBE EXPORTARSE (hidden)</p>
+    <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"></circle></svg>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-label="Icono de estado"></svg>
+    <svg width="20" height="20" viewBox="0 0 20 20"><title>Icono con title</title><rect width="20" height="20"></rect></svg>
+    <canvas width="50" height="20" aria-label="Gráfico resumen"></canvas>
+    <script>console.log("NO EXPORTAR");</script>
+    <noscript>NO EXPORTAR NOSCRIPT</noscript>
+  </section>
+
+  <section>
+    <h2>Formulario (privacidad por defecto)</h2>
+    <form>
+      <input type="hidden" name="csrf" value="SECRETO_HIDDEN_123">
+      <label>Usuario: <input type="text" name="username" value="mi-usuario-secreto"></label><br>
+      <label>Email: <input type="email" name="email" value="correo@ejemplo.com"></label><br>
+      <label>Contraseña: <input type="password" name="password" value="SuperPassword!99"></label><br>
+      <label>Token API: <input type="text" name="api_token" value="sk-1234567890"></label><br>
+      <label>Comentarios: <textarea name="notes">Texto privado en textarea</textarea></label><br>
+      <label>Recordar: <input type="checkbox" checked></label><br>
+      <label>Plan:
+        <select name="plan">
+          <option value="free">Gratis</option>
+          <option value="pro" selected>Profesional</option>
+        </select>
+      </label>
+    </form>
+  </section>
+
+  <section>
+    <h2>Contenedor con scroll</h2>
+    <div id="chat-scroll" class="scroll-box">
+      <p>Línea visible 1 dentro de scroll.</p>
+      <p>Línea 2 dentro de scroll.</p>
+      <p>Línea 3 dentro de scroll.</p>
+      <p>Línea 4 dentro de scroll.</p>
+      <p>Línea 5 dentro de scroll.</p>
+      <p>Línea FINAL oculta por scroll que SÍ debe exportarse.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Iframe y Shadow DOM abierto</h2>
+    <iframe src="https://example.com/embed"></iframe>
+    <div id="shadow-host"></div>
+  </section>
+
+  <script>
+    const host = document.getElementById("shadow-host");
+    const root = host.attachShadow({ mode: "open" });
+    root.innerHTML = "<p>Contenido dentro de Shadow DOM abierto.</p>";
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web to MD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Ubuntu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-neon-shell">
+    <header class="header">
+      <img class="logo" src="../icons/logo.svg" alt="Web to MD" width="28" height="28">
+      <h1 class="title">Web to MD</h1>
+    </header>
+
+    <section class="section-card" aria-labelledby="heading-page">
+      <h2 id="heading-page" class="section-title">PÁGINA COMPLETA</h2>
+      <div class="actions">
+        <button id="btn-page-copy" class="btn btn-neon-primary" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h9.5A1.5 1.5 0 0 1 15 4v1" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span class="btn-label">Copiar</span>
+        </button>
+
+        <button id="btn-page-download" class="btn btn-neon-secondary" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19.5h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="btn-label">Descargar</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="heading-select">
+      <h2 id="heading-select" class="section-title">SELECCIONAR ELEMENTO</h2>
+      <div class="actions">
+        <button id="btn-select-copy" class="btn btn-neon-primary" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h9.5A1.5 1.5 0 0 1 15 4v1" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span class="btn-label">Copiar</span>
+        </button>
+
+        <button id="btn-select-download" class="btn btn-neon-secondary" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19.5h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="btn-label">Descargar</span>
+        </button>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web to MD — Extensión Neon</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'neon-crimson': '#FF2A54',
+        'primary': '#FFB3B5',
+        'on-primary': '#680019',
+        'primary-container': '#FF5167',
+        'on-primary-container': '#45000D',
+        'secondary': '#FF8890',
+        'on-secondary': '#40000C',
+        'secondary-container': '#8F182D',
+        'on-secondary-container': '#FFEDEC',
+        'tertiary': '#65DCAB',
+        'on-tertiary': '#003826',
+        'tertiary-container': '#20A478',
+        'on-tertiary-container': '#002317',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#12080A',
+        'on-background': '#FCDBDB',
+        'surface': '#12080A',
+        'on-surface': '#FCDBDB',
+        'surface-container-low': '#1D0E10',
+        'surface-container': '#261316',
+        'surface-container-high': '#331B1E',
+        'on-surface-variant': '#E6BCBD',
+        'outline': '#AD8788',
+        'outline-variant': '#5D3F40',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'neon-pulse': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'neon-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'neon-pulse': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes neonPulseRing {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(1.06);
+        opacity: 0;
+      }
+    }
+
+    @keyframes neonTap {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+
+    .btn-neon-primary {
+      position: relative;
+      box-shadow: 0 0 18px rgba(255, 42, 84, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms ease;
+    }
+
+    .btn-neon-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px rgba(255, 42, 84, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-neon-secondary {
+      position: relative;
+      transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+
+    .btn-neon-secondary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(255, 42, 84, 0.28);
+    }
+
+    .is-selected {
+      animation: neonTap 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .is-selected::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      border: 2px solid #FF2A54;
+      pointer-events: none;
+      animation: neonPulseRing 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .popup-neon-shell {
+      box-shadow: 0 0 32px rgba(255, 42, 84, 0.18), 0 16px 40px rgba(0, 0, 0, 0.65);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <main class="min-h-[884px] w-full flex items-center justify-center p-gutter-md bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Chrome Extension Popup Container -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="popup-neon-shell w-full max-w-sm bg-surface-container-low border border-neon-crimson/60 rounded-none p-gutter-md flex flex-col gap-gutter-md">
+      <!-- Header: Title only -->
+      <header class="flex items-center gap-gutter-sm pb-3 border-b border-outline-variant/60">
+        <span class="material-symbols-outlined text-neon-crimson text-headline-lg" aria-hidden="true">markdown</span>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Web to MD</h1>
+      </header>
+
+      <!-- Section 1: PÁGINA COMPLETA -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant/70 rounded-none p-3 flex flex-col gap-gutter-sm">
+        <header>
+          <h2 data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">PÁGINA COMPLETA</h2>
+        </header>
+
+        <footer class="flex gap-gutter-sm items-stretch">
+          <!-- Predominant Copy Button -->
+          <button id="btn-copy-page" data-action="copy-page" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="btn-neon-primary flex-1 inline-flex items-center justify-center gap-gutter-sm px-3 py-3 rounded-none bg-primary-container text-on-primary-container border border-neon-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-crimson">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Copiar</span>
+          </button>
+
+          <!-- Secondary Compact Download Button -->
+          <button id="btn-download-page" data-action="download-page" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="btn-neon-secondary shrink-0 inline-flex items-center justify-center gap-gutter-xs px-3 py-3 rounded-none bg-surface-container-low text-on-surface border border-outline-variant hover:border-neon-crimson hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-crimson">
+            <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">download</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Descargar</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- Section 2: SELECCIONAR ELEMENTO -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant/70 rounded-none p-3 flex flex-col gap-gutter-sm">
+        <header>
+          <h2 data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">SELECCIONAR ELEMENTO</h2>
+        </header>
+
+        <footer class="flex gap-gutter-sm items-stretch">
+          <!-- Predominant Copy Button -->
+          <button id="btn-copy-element" data-action="copy-element" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="btn-neon-primary flex-1 inline-flex items-center justify-center gap-gutter-sm px-3 py-3 rounded-none bg-primary-container text-on-primary-container border border-neon-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-crimson">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Copiar</span>
+          </button>
+
+          <!-- Secondary Compact Download Button -->
+          <button id="btn-download-element" data-action="download-element" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="btn-neon-secondary shrink-0 inline-flex items-center justify-center gap-gutter-xs px-3 py-3 rounded-none bg-surface-container-low text-on-surface border border-outline-variant hover:border-neon-crimson hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-crimson">
+            <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">download</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Descargar</span>
+          </button>
+        </footer>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('button[data-action]');
+      let resetTimer = null;
+
+      const messages = {
+        'copy-page': { btnLabel: '¡Copiado!', btnIcon: 'check' },
+        'download-page': { btnLabel: 'Listo', btnIcon: 'task_alt' },
+        'copy-element': { btnLabel: '¡Copiado!', btnIcon: 'check' },
+        'download-element': { btnLabel: 'Listo', btnIcon: 'task_alt' }
+      };
+
+      const defaults = new Map();
+      buttons.forEach((btn) => {
+        const iconEl = btn.querySelector('.material-symbols-outlined');
+        const labelEl = btn.querySelector('[data-design-text-token]');
+        defaults.set(btn, {
+          icon: iconEl ? iconEl.textContent : '',
+          label: labelEl ? labelEl.textContent : ''
+        });
+      });
+
+      function resetAll() {
+        buttons.forEach((btn) => {
+          btn.classList.remove('is-selected', 'ring-2', 'ring-neon-crimson');
+          const orig = defaults.get(btn);
+          const iconEl = btn.querySelector('.material-symbols-outlined');
+          const labelEl = btn.querySelector('[data-design-text-token]');
+          if (iconEl && orig) iconEl.textContent = orig.icon;
+          if (labelEl && orig) labelEl.textContent = orig.label;
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (resetTimer) clearTimeout(resetTimer);
+          resetAll();
+
+          void btn.offsetWidth;
+          btn.classList.add('is-selected', 'ring-2', 'ring-neon-crimson');
+
+          const action = btn.getAttribute('data-action');
+          const cfg = messages[action];
+          if (cfg) {
+            const iconEl = btn.querySelector('.material-symbols-outlined');
+            const labelEl = btn.querySelector('[data-design-text-token]');
+            if (iconEl) iconEl.textContent = cfg.btnIcon;
+            if (labelEl) labelEl.textContent = cfg.btnLabel;
+          }
+
+          resetTimer = setTimeout(resetAll, 2000);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
