@@ -12,6 +12,12 @@
   <img src="https://img.shields.io/badge/Zero_Dependencies-65DCAB?style=for-the-badge&labelColor=12080A" alt="Zero Dependencies" />
 </p>
 
+<p>
+  <a href="https://github.com/jhoxwe-lgtm/web-to-md/releases/download/v0.1.0/web-to-md-v0.1.0.zip">
+    <img src="https://img.shields.io/badge/Descargar_Extensión_(ZIP)-v0.1.0-FF2A54?style=for-the-badge&logo=googlechrome&logoColor=FCDBDB&labelColor=12080A" alt="Descargar Web to MD v0.1.0" />
+  </a>
+</p>
+
 </div>
 
 ---
@@ -33,10 +39,7 @@
 
 Compatible con **Chrome**, **Edge**, **Brave** y cualquier navegador basado en Chromium.
 
-1. **Descarga** el proyecto (botón verde `Code → Download ZIP`) o clónalo:
-   ```bash
-   git clone https://github.com/jhoxwe-lgtm/web-to-md.git
-   ```
+1. **Descarga directa:** [web-to-md-v0.1.0.zip](https://github.com/jhoxwe-lgtm/web-to-md/releases/download/v0.1.0/web-to-md-v0.1.0.zip) y descomprímelo en una carpeta *(o clona el repo con `git clone https://github.com/jhoxwe-lgtm/web-to-md.git`)*.
 2. Abre la página de extensiones de tu navegador:
    - `chrome://extensions/` · `edge://extensions/` · `brave://extensions/`
 3. Activa el **Modo de desarrollador** (*Developer mode*) arriba a la derecha.
